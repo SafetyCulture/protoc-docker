@@ -1,6 +1,9 @@
 FROM golang:1.26.4-alpine as builder
 
 ENV S12_PROTO_VERSION 1.44.0
+# protoc-gen-s12perm has its own version so it can move without changing the
+# output of protoc-gen-govalidator, which comes from the same module.
+ENV S12PERM_VERSION 1.49.0
 
 ENV PROTOC_GEN_GO_VERSION 1.34.1
 ENV PROTOC_GEN_DOC_VERSION 1.5.1
