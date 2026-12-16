@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+inheritance: true
+knowledge_base:
+  code_guidelines:
+    filePatterns:
+      - REVIEW.md
+path_instructions:
+  - path: "**/Dockerfile"
+    instructions: |
+      High-risk path (see REVIEW.md): Dockerfiles define what goes into every published
+      protoc image used for code generation across many repositories. Check that base
+      images are pinned to exact tags (prefer digests), fetched binaries and source are
+      pinned to an exact release and verified with a checksum or digest where available,
+      package installs are minimal, and any version change is paired with the image's
+      version.txt bump so it actually ships.
+  - path: "publish.sh"
+    instructions: |
+      High-risk path (see REVIEW.md): publish.sh builds and pushes multi-arch images to
+      ghcr.io/safetyculture using CI credentials. Check tagging logic (release tags vs
+      the -pre<timestamp> branch suffix must stay distinct), registry and platform
+      changes, credential handling, and error handling before any push.
+  - path: ".github/workflows/**"
+    instructions: |
+      High-risk path (see REVIEW.md): CI workflows build and push images with registry
+      write permissions. Check any change to permissions (especially packages: write),
+      triggers, and which refs or images get published. Flag broadened scopes.
